@@ -1,0 +1,6 @@
+{
+  "name": "Adejorke Beauty Lounge",
+  "description": "Adejorke Beauty Lounge — online hair brand in Nigeria selling 100% human hair, low grade human hair, and hair blend wigs and bundles with nationwide delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
