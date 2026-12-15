@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ArrowUp,
   CheckCircle2,
   ExternalLink,
   HeartHandshake,
@@ -94,6 +95,7 @@ export default function App() {
   const [typeFilter, setTypeFilter] = useState<'all' | ProductType>('all');
   const [styleFilter, setStyleFilter] = useState<'all' | StyleId>('all');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const searchResultsRef = useRef<HTMLDivElement | null>(null);
 
@@ -157,6 +159,19 @@ export default function App() {
     const timer = window.setTimeout(() => setToastMessage(null), 2800);
     return () => window.clearTimeout(timer);
   }, [toastMessage]);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowBackToTop(window.scrollY > 360);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const handleScrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const cartCount = useMemo(
     () => cart.reduce((sum, item) => sum + item.quantity, 0),
@@ -1085,17 +1100,31 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Floating Pink WhatsApp Button */}
-      <a
-        href={floatingWhatsAppUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat with Adejorke Hair Beauty Lounge on WhatsApp"
-        className="fixed bottom-5 right-5 z-40 min-h-[52px] px-4 sm:px-5 py-3 rounded-full bg-[#9D174D] hover:bg-[#831843] text-white font-semibold text-sm inline-flex items-center gap-2 shadow-[0_12px_28px_-6px_rgba(157,23,77,0.55)] transition-transform hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9D174D] focus-visible:ring-offset-2"
-      >
-        <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
-        <span className="hidden sm:inline">WhatsApp Us</span>
-      </a>
+      {/* Floating Back to Top + Pink WhatsApp Controls */}
+      <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-2.5">
+        {showBackToTop && (
+          <button
+            type="button"
+            onClick={handleScrollToTop}
+            aria-label="Back to top"
+            className="min-h-[44px] w-11 sm:w-auto sm:px-4 py-2.5 rounded-full bg-white hover:bg-[#F3C4DC] text-[#9D174D] border border-[#E5A0C4] hover:border-[#9D174D] font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 shadow-[0_8px_22px_-6px_rgba(157,23,77,0.32)] transition-all hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9D174D] focus-visible:ring-offset-2 cursor-pointer animate-fade-up"
+          >
+            <ArrowUp className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span className="hidden sm:inline">Back to top</span>
+          </button>
+        )}
+
+        <a
+          href={floatingWhatsAppUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat with Adejorke Hair Beauty Lounge on WhatsApp"
+          className="min-h-[52px] px-4 sm:px-5 py-3 rounded-full bg-[#9D174D] hover:bg-[#831843] text-white font-semibold text-sm inline-flex items-center gap-2 shadow-[0_12px_28px_-6px_rgba(157,23,77,0.55)] transition-transform hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9D174D] focus-visible:ring-offset-2"
+        >
+          <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
+          <span className="hidden sm:inline">WhatsApp Us</span>
+        </a>
+      </div>
 
       {/* Slide-Out Cart Drawer */}
       <CartDrawer
