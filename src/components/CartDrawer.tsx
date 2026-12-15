@@ -115,7 +115,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     });
 
     return [
-      "Hello Adejorke Beauty Lounge, I'd like to place an order.",
+      "Hello Adejorke Hair Beauty Lounge, I'd like to place an order.",
       '',
       `Name: ${form.fullName.trim()}`,
       `Phone: ${form.phone.trim()}`,

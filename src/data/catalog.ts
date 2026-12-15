@@ -42,6 +42,7 @@ export interface ProductItem {
   supportedTypes: ProductType[];
   image: string | null;
   imageAlt: string;
+  searchTags?: string[];
 }
 
 export interface GalleryVideoItem {
@@ -65,15 +66,17 @@ export interface CustomerReview {
  * ============================================================================
  */
 export const STORE_CONFIG = {
-  brandName: 'Adejorke Beauty Lounge',
+  brandName: 'Adejorke Hair Beauty Lounge',
   tagline: 'Hair that makes you glow.',
   whatsappNumber: '2349079077610',
   phoneDisplay: '09161959398',
   phoneHref: 'tel:09161959398',
   email: 'ajokexpart0@gmail.com',
+  tiktokHandle: '@adejorkehair.ng',
+  tiktokUrl: 'https://www.tiktok.com/@adejorkehair.ng',
   locationNote: 'Shipping from Ikotun Egbe, Lagos · Nationwide Delivery across Nigeria',
   heroImage: '/assets/aistudio/e80a6926-6a73-4b4e-a3f9-c2f72eacdba8_25c3ba87.jpg',
-  heroImageAlt: 'Model wearing long honey-blonde wavy wig at Adejorke Beauty Lounge',
+  heroImageAlt: 'Model wearing long honey-blonde wavy wig at Adejorke Hair Beauty Lounge',
 };
 
 export const PRODUCT_OPTIONS = {
@@ -157,8 +160,8 @@ export const STYLES: StyleSectionConfig[] = [
     id: 'straight',
     name: 'Straight',
     description:
-      'Silky, flowing strands with a natural sheen—sleek enough for the boardroom and soft enough for date night.',
-    featuredImage: '/assets/aistudio/70b296a2-9e82-402c-a6fe-007df58afc0b_7644b72a.jpg',
+      'Completely straight, silky flowing strands with a natural shine—sleek enough for the boardroom and soft enough for date night.',
+    featuredImage: '/src/assets/images/straight_silky_black_melanin_1797304833000.jpg',
   },
   {
     id: 'bouncing',
@@ -242,22 +245,33 @@ export const PRODUCTS: ProductItem[] = [
     styleId: 'straight',
     styleName: 'Straight',
     title: 'Silky Flow Straight',
-    subtitle: 'Soft, brushable strands with natural lustre and full ends.',
+    subtitle: 'Completely straight, soft jet-black strands with natural luster and smooth flat ends.',
     featuredTier: 'human-100',
     supportedTypes: ['Wig', 'Bundle'],
-    image: '/assets/aistudio/70b296a2-9e82-402c-a6fe-007df58afc0b_7644b72a.jpg',
-    imageAlt: 'Long glossy black silky hair wig on mannequin',
+    image: '/src/assets/images/straight_silky_black_melanin_1797304833000.jpg',
+    imageAlt: 'Glamorous mannequin bust wearing long completely straight silky jet-black wig',
   },
   {
     id: 'straight-everyday',
     styleId: 'straight',
     styleName: 'Straight',
     title: 'Everyday Straight Bundles & Wig',
-    subtitle: 'Sleek everyday straight hair available as silky weft bundles or a custom wig.',
+    subtitle: 'Completely straight silky black hair available as weft bundles or a custom wig.',
     featuredTier: 'low-grade',
     supportedTypes: ['Wig', 'Bundle'],
     image: '/src/assets/images/straight_everyday_bundles_1795390179731.jpg',
-    imageAlt: 'Three silky black straight hair bundles tied with blush ribbon',
+    imageAlt: 'Three completely straight silky black hair bundles tied with blush pink ribbon',
+  },
+  {
+    id: 'straight-chestnut-glow',
+    styleId: 'straight',
+    styleName: 'Straight',
+    title: 'Chestnut Brown Silky Straight',
+    subtitle: 'Completely straight warm chestnut-brown unit with center part and mirror-soft finish.',
+    featuredTier: 'blend',
+    supportedTypes: ['Wig', 'Bundle'],
+    image: '/src/assets/images/straight_chestnut_melanin_1795397137246.jpg',
+    imageAlt: 'Glamorous mannequin bust wearing long completely straight chestnut-brown silky wig',
   },
 
   // Bouncing
@@ -283,6 +297,17 @@ export const PRODUCTS: ProductItem[] = [
     image: '/assets/aistudio/5fd30b59-ba91-47e1-b329-6ed51ab2a467_db031173.jpg',
     imageAlt: 'Medium black bouncing curls wig with side part',
   },
+  {
+    id: 'bouncing-burgundy-wine',
+    styleId: 'bouncing',
+    styleName: 'Bouncing',
+    title: 'Burgundy Wine Bouncing Curls',
+    subtitle: 'Lush deep wine spiral curls bursting with bounce, shine, and festive glow.',
+    featuredTier: 'blend',
+    supportedTypes: ['Wig', 'Bundle'],
+    image: '/src/assets/images/bouncing_wine_melanin_1795397137552.jpg',
+    imageAlt: 'Glamorous mannequin bust wearing voluminous deep burgundy-wine bouncing curls wig',
+  },
 
   // Bone Straight
   {
@@ -306,6 +331,17 @@ export const PRODUCTS: ProductItem[] = [
     supportedTypes: ['Wig', 'Bundle'],
     image: '/src/assets/images/bone_straight_bundles_1795390179844.jpg',
     imageAlt: 'Thick silky bone straight espresso-black hair bundles',
+  },
+  {
+    id: 'bone-straight-caramel-kiss',
+    styleId: 'bone-straight',
+    styleName: 'Bone Straight',
+    title: 'Espresso Caramel Bone Straight',
+    subtitle: 'Glass-smooth bone straight strands kissed with warm caramel highlights.',
+    featuredTier: 'low-grade',
+    supportedTypes: ['Wig', 'Bundle'],
+    image: '/src/assets/images/bone_straight_caramel_melanin_1795397139088.jpg',
+    imageAlt: 'Glamorous mannequin bust wearing sleek espresso bone straight wig with caramel highlights',
   },
 
   // Skull Cap
@@ -331,18 +367,29 @@ export const PRODUCTS: ProductItem[] = [
     image: '/src/assets/images/real_skull_cap_chocolate_1795391752524.jpg',
     imageAlt: 'Glamorous mannequin bust wearing chocolate-brown fitted side-swoop skull cap wig',
   },
+  {
+    id: 'skull-cap-plum-wine',
+    styleId: 'skull-cap',
+    styleName: 'Skull Cap',
+    title: 'Plum Wine Sculpted Skull Cap',
+    subtitle: 'Close-fitting glueless dome skull cap in deep plum-wine with a sleek curved side-swoop.',
+    featuredTier: 'human-100',
+    supportedTypes: ['Wig'],
+    image: '/src/assets/images/skull_cap_wine_swoop_1795397140693.jpg',
+    imageAlt: 'Glamorous mannequin bust wearing contoured plum-wine molded side-swoop skull cap wig',
+  },
 
   // Blonde
   {
     id: 'blonde-rooted-bob',
     styleId: 'blonde',
     styleName: 'Blonde',
-    title: 'Dark-Rooted Honey Blonde',
-    subtitle: 'Seamless dark roots melting into radiant golden blonde.',
+    title: 'Dark-Rooted Honey Blonde Bob',
+    subtitle: 'Seamless dark roots melting into a sleek golden honey-blonde bob.',
     featuredTier: 'human-100',
     supportedTypes: ['Wig', 'Bundle'],
     image: '/assets/aistudio/d95b5783-cff2-439a-aa44-578b5891b829_fe56f251.jpg',
-    imageAlt: 'Blonde bob wig with dark roots on mannequin',
+    imageAlt: 'Sleek honey-blonde bob wig with dark roots on mannequin',
   },
   {
     id: 'blonde-glow-waves',
@@ -354,6 +401,17 @@ export const PRODUCTS: ProductItem[] = [
     supportedTypes: ['Wig', 'Bundle'],
     image: '/src/assets/images/blonde_waves_melanin_clean_1795390851217.jpg',
     imageAlt: 'Glamorous mannequin bust wearing long honey-blonde wavy lace wig',
+  },
+  {
+    id: 'blonde-honey-bundles',
+    styleId: 'blonde',
+    styleName: 'Blonde',
+    title: 'Honey Champagne Blonde Bundles',
+    subtitle: 'Three thick, radiant honey-blonde weft bundles ready for sewing or custom wigging.',
+    featuredTier: 'human-100',
+    supportedTypes: ['Bundle', 'Wig'],
+    image: '/src/assets/images/blonde_honey_bundles_1795397154810.jpg',
+    imageAlt: 'Three silky honey-blonde hair bundles tied with blush-pink satin ribbon',
   },
 
   // Fringe Bob
@@ -379,6 +437,17 @@ export const PRODUCTS: ProductItem[] = [
     image: '/src/assets/images/fringe_bob_melanin_wine_1795390814560.jpg',
     imageAlt: 'Glamorous mannequin bust wearing deep burgundy wine sleek fringe bob wig',
   },
+  {
+    id: 'fringe-bob-chocolate',
+    styleId: 'fringe-bob',
+    styleName: 'Fringe Bob',
+    title: 'Chocolate Glow Fringe Bob',
+    subtitle: 'Warm chocolate-brown chin-length bob with full, soft eyebrow-skimming bangs.',
+    featuredTier: 'low-grade',
+    supportedTypes: ['Wig'],
+    image: '/src/assets/images/fringe_bob_chocolate_melanin_1795397141066.jpg',
+    imageAlt: 'Glamorous mannequin bust wearing warm chocolate-brown sleek fringe bob wig',
+  },
 
   // Blunt Bob
   {
@@ -402,6 +471,17 @@ export const PRODUCTS: ProductItem[] = [
     supportedTypes: ['Wig', 'Bundle'],
     image: '/src/assets/images/chinese_bone_straight_melanin_1795393084617.jpg',
     imageAlt: 'Glamorous mannequin bust wearing sleek glossy jet-black Chinese bone straight wig',
+  },
+  {
+    id: 'blunt-bob-burgundy',
+    styleId: 'blunt-bob',
+    styleName: 'Blunt Bob',
+    title: 'Burgundy Wine Blunt Bob',
+    subtitle: 'Crisp jaw-length razor-even blunt bob in rich burgundy-wine for effortless glam.',
+    featuredTier: 'blend',
+    supportedTypes: ['Wig', 'Bundle'],
+    image: '/src/assets/images/blunt_bob_burgundy_melanin_1795397140747.jpg',
+    imageAlt: 'Glamorous mannequin bust wearing jaw-length burgundy-wine razor-sharp blunt bob wig',
   },
 
   // Blunt Cut
@@ -477,28 +557,10 @@ export const GALLERY_VIDEOS: GalleryVideoItem[] = [
     src: '/assets/aistudio/WhatsApp_Video_2026-11-18_at_9.41.08_PM_789600da.mp4',
   },
   {
-    id: 'vid-headband-bounce',
-    title: 'Bouncy Curly Headband Unit',
-    styleTag: 'Bouncing',
-    src: '/assets/aistudio/WhatsApp_Video_2026-11-18_at_9.39.59_PM_8aac89a3.mp4',
-  },
-  {
     id: 'vid-pixie-restock',
     title: 'Pixie Fringe Glam Vibe',
     styleTag: 'Pixie Curls',
     src: '/assets/aistudio/WhatsApp_Video_2026-11-19_at_6.29.05_PM_a9848d40.mp4',
-  },
-  {
-    id: 'vid-blunt-bob-live',
-    title: 'Sharp Classic Blunt Bob',
-    styleTag: 'Blunt Bob',
-    src: '/assets/aistudio/WhatsApp_Video_2026-11-19_at_7.07.22_PM_757432a5.mp4',
-  },
-  {
-    id: 'vid-blonde-bundles',
-    title: 'Blonde Wig & Bundles Set',
-    styleTag: 'Blonde',
-    src: '/assets/aistudio/WhatsApp_Video_2026-11-13_at_7.23.32_AM_5ce9d6ec.mp4',
   },
   {
     id: 'vid-bundles-gloss',
@@ -526,7 +588,7 @@ export const CUSTOMER_REVIEWS: CustomerReview[] = [
     name: 'Elizabeth',
     rating: 5,
     quote:
-      "I absolutely love my hair. The quality is amazing, soft, beautiful and exactly what I wanted. Adejorke Beauty Lounge never disappoints. I'll definitely be ordering again.",
+      "I absolutely love my hair. The quality is amazing, soft, beautiful and exactly what I wanted. Adejorke Hair Beauty Lounge never disappoints. I'll definitely be ordering again.",
   },
   {
     id: 'rev-pricilian',
@@ -540,14 +602,14 @@ export const CUSTOMER_REVIEWS: CustomerReview[] = [
     name: 'Debby',
     rating: 5,
     quote:
-      "I'm really impressed with the quality of the hair. It looks so natural, feels soft and is absolutely gorgeous. Thank you, Adejorke Beauty Lounge.",
+      "I'm really impressed with the quality of the hair. It looks so natural, feels soft and is absolutely gorgeous. Thank you, Adejorke Hair Beauty Lounge.",
   },
   {
     id: 'rev-endurance',
     name: 'Endurance',
     rating: 5,
     quote:
-      'Adejorke Beauty Lounge is definitely a place to get beautiful hair. Amazing products, lovely service and affordable prices. I love everything about my experience.',
+      'Adejorke Hair Beauty Lounge is definitely a place to get beautiful hair. Amazing products, lovely service and affordable prices. I love everything about my experience.',
   },
 ];
 

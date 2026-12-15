@@ -26,9 +26,16 @@ export interface AddToCartPayload {
 interface ProductCardProps {
   product: ProductItem;
   onAddToCart: (payload: AddToCartPayload) => void;
+  featured?: boolean;
+  smFeatured?: boolean;
 }
 
-export const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart }) => {
+export const ProductCard: React.FC<ProductCardProps> = ({
+  product,
+  onAddToCart,
+  featured = false,
+  smFeatured = false,
+}) => {
   const featuredTierInfo = getTierById(product.featuredTier);
 
   const [productType, setProductType] = useState<ProductType | ''>(
@@ -76,15 +83,37 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart }
   };
 
   const askHref = buildWhatsAppLink(
-    `Hello Adejorke Beauty Lounge, I'd like to ask about the ${product.styleName} (${product.title}).`
+    `Hello Adejorke Hair Beauty Lounge, I'd like to ask about the ${product.styleName} (${product.title}).`
   );
 
   const showPlaceholder = !product.image || imgFailed;
 
+  const articleLayoutClass = featured
+    ? 'flex flex-col sm:grid sm:grid-cols-12'
+    : smFeatured
+      ? 'flex flex-col sm:grid sm:grid-cols-12 md:flex md:flex-col'
+      : 'flex flex-col';
+
+  const mediaLayoutClass = featured
+    ? 'aspect-[4/5] sm:col-span-5 lg:col-span-4 sm:aspect-auto sm:min-h-[320px] sm:h-full'
+    : smFeatured
+      ? 'aspect-[4/5] sm:col-span-5 sm:aspect-auto sm:min-h-[300px] sm:h-full md:aspect-[4/5] md:min-h-0 md:h-auto'
+      : 'aspect-[4/5]';
+
+  const contentLayoutClass = featured
+    ? 'p-5 sm:col-span-7 lg:col-span-8 sm:p-6 md:p-7'
+    : smFeatured
+      ? 'p-4 sm:col-span-7 sm:p-5 md:p-3.5 lg:p-5'
+      : 'p-4 md:p-3.5 lg:p-5';
+
   return (
-    <article className="group bg-white rounded-3xl border border-[#E5A0C4]/80 shadow-[0_8px_28px_-10px_rgba(157,23,77,0.12)] hover:shadow-[0_14px_34px_-10px_rgba(157,23,77,0.2)] transition-all duration-200 hover:-translate-y-0.5 flex flex-col overflow-hidden">
+    <article
+      className={`group h-full bg-white rounded-3xl border border-[#E5A0C4]/80 shadow-[0_8px_28px_-10px_rgba(157,23,77,0.12)] hover:shadow-[0_14px_34px_-10px_rgba(157,23,77,0.2)] transition-all duration-200 hover:-translate-y-0.5 overflow-hidden ${articleLayoutClass}`}
+    >
       {/* Media / Placeholder Slot */}
-      <div className="relative aspect-[4/5] w-full bg-[#F3C4DC] overflow-hidden">
+      <div
+        className={`relative w-full bg-[#F3C4DC] overflow-hidden ${mediaLayoutClass}`}
+      >
         {!showPlaceholder ? (
           <img
             src={product.image!}
@@ -107,13 +136,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart }
         )}
 
         {/* Single Pink Tier Badge */}
-        <span className="absolute top-3 left-3 inline-flex items-center px-3 py-1 rounded-full bg-[#9D174D] text-white text-xs font-medium shadow-sm">
+        <span className="absolute top-3 left-3 inline-flex items-center px-2.5 lg:px-3 py-1 rounded-full bg-[#9D174D] text-white text-[11px] lg:text-xs font-medium shadow-sm">
           {featuredTierInfo.badgeText}
         </span>
       </div>
 
       {/* Details & Configurator */}
-      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
+      <div
+        className={`flex-1 flex flex-col justify-between gap-4 ${contentLayoutClass}`}
+      >
         <div>
           <div className="flex items-start justify-between gap-2">
             <div>
@@ -151,7 +182,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart }
 
         {/* Selectors */}
         <div className="space-y-3">
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-1.5 lg:gap-2">
             {/* Product Type */}
             <div>
               <label
@@ -167,7 +198,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart }
                   setProductType(e.target.value as ProductType | '');
                   setValidationError('');
                 }}
-                className="w-full min-h-[44px] px-2 py-2 rounded-xl border border-[#E5A0C4] bg-[#F3C4DC]/50 text-xs sm:text-sm text-[#2B1B24] focus:outline-none focus:border-[#9D174D] focus:ring-2 focus:ring-[#9D174D]/20"
+                className="w-full min-h-[42px] lg:min-h-[44px] px-1.5 lg:px-2 py-2 rounded-xl border border-[#E5A0C4] bg-[#F3C4DC]/50 text-xs lg:text-sm text-[#2B1B24] focus:outline-none focus:border-[#9D174D] focus:ring-2 focus:ring-[#9D174D]/20"
               >
                 <option value="">Choose type</option>
                 {product.supportedTypes.map((type) => (
@@ -193,7 +224,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart }
                   setTierId(e.target.value as HairTierId | '');
                   setValidationError('');
                 }}
-                className="w-full min-h-[44px] px-2 py-2 rounded-xl border border-[#E5A0C4] bg-[#F3C4DC]/50 text-xs sm:text-sm text-[#2B1B24] focus:outline-none focus:border-[#9D174D] focus:ring-2 focus:ring-[#9D174D]/20"
+                className="w-full min-h-[42px] lg:min-h-[44px] px-1.5 lg:px-2 py-2 rounded-xl border border-[#E5A0C4] bg-[#F3C4DC]/50 text-xs lg:text-sm text-[#2B1B24] focus:outline-none focus:border-[#9D174D] focus:ring-2 focus:ring-[#9D174D]/20"
               >
                 <option value="">Choose tier</option>
                 {HAIR_TIERS.map((tier) => (
@@ -220,7 +251,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart }
                   setLength(val ? Number(val) : '');
                   setValidationError('');
                 }}
-                className="w-full min-h-[44px] px-2 py-2 rounded-xl border border-[#E5A0C4] bg-[#F3C4DC]/50 text-xs sm:text-sm text-[#2B1B24] focus:outline-none focus:border-[#9D174D] focus:ring-2 focus:ring-[#9D174D]/20"
+                className="w-full min-h-[42px] lg:min-h-[44px] px-1.5 lg:px-2 py-2 rounded-xl border border-[#E5A0C4] bg-[#F3C4DC]/50 text-xs lg:text-sm text-[#2B1B24] focus:outline-none focus:border-[#9D174D] focus:ring-2 focus:ring-[#9D174D]/20"
               >
                 <option value="">Choose inches</option>
                 {PRODUCT_OPTIONS.lengths.map((len) => (
@@ -246,7 +277,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart }
                   setColor(e.target.value);
                   setValidationError('');
                 }}
-                className="w-full min-h-[44px] px-2 py-2 rounded-xl border border-[#E5A0C4] bg-[#F3C4DC]/50 text-xs sm:text-sm text-[#2B1B24] focus:outline-none focus:border-[#9D174D] focus:ring-2 focus:ring-[#9D174D]/20"
+                className="w-full min-h-[42px] lg:min-h-[44px] px-1.5 lg:px-2 py-2 rounded-xl border border-[#E5A0C4] bg-[#F3C4DC]/50 text-xs lg:text-sm text-[#2B1B24] focus:outline-none focus:border-[#9D174D] focus:ring-2 focus:ring-[#9D174D]/20"
               >
                 <option value="">Choose color</option>
                 {PRODUCT_OPTIONS.colors.map((c) => (
@@ -265,9 +296,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart }
           )}
 
           {/* Quantity + Add to Cart */}
-          <div className="flex items-center gap-2 pt-1">
+          <div className="flex items-center gap-1.5 lg:gap-2 pt-1">
             <div
-              className="inline-flex items-center rounded-full border border-[#E5A0C4] bg-[#F3C4DC]/60 h-11 px-1 shrink-0"
+              className="inline-flex items-center rounded-full border border-[#E5A0C4] bg-[#F3C4DC]/60 h-10 lg:h-11 px-0.5 lg:px-1 shrink-0"
               role="group"
               aria-label={`Quantity for ${product.title}`}
             >
@@ -275,18 +306,18 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart }
                 type="button"
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                 aria-label="Decrease quantity"
-                className="w-8 h-9 inline-flex items-center justify-center rounded-full text-[#2B1B24] hover:bg-white hover:text-[#9D174D] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9D174D] cursor-pointer"
+                className="w-7 lg:w-8 h-8 lg:h-9 inline-flex items-center justify-center rounded-full text-[#2B1B24] hover:bg-white hover:text-[#9D174D] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9D174D] cursor-pointer"
               >
                 <Minus className="w-3.5 h-3.5" />
               </button>
-              <span className="w-6 text-center text-sm font-semibold text-[#2B1B24] tabular-nums">
+              <span className="w-5 lg:w-6 text-center text-xs lg:text-sm font-semibold text-[#2B1B24] tabular-nums">
                 {quantity}
               </span>
               <button
                 type="button"
                 onClick={() => setQuantity((q) => q + 1)}
                 aria-label="Increase quantity"
-                className="w-8 h-9 inline-flex items-center justify-center rounded-full text-[#2B1B24] hover:bg-white hover:text-[#9D174D] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9D174D] cursor-pointer"
+                className="w-7 lg:w-8 h-8 lg:h-9 inline-flex items-center justify-center rounded-full text-[#2B1B24] hover:bg-white hover:text-[#9D174D] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9D174D] cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
               </button>
@@ -295,7 +326,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart }
             <button
               type="button"
               onClick={handleAdd}
-              className="flex-1 min-w-0 min-h-[44px] px-3 py-2.5 rounded-full bg-[#9D174D] hover:bg-[#831843] text-white text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors shadow-sm shadow-pink-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9D174D] focus-visible:ring-offset-2 whitespace-nowrap cursor-pointer"
+              className="flex-1 min-w-0 min-h-[40px] lg:min-h-[44px] px-2 lg:px-3 py-2 rounded-full bg-[#9D174D] hover:bg-[#831843] text-white text-xs lg:text-sm font-medium inline-flex items-center justify-center gap-1 lg:gap-1.5 transition-colors shadow-sm shadow-pink-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9D174D] focus-visible:ring-offset-2 whitespace-nowrap cursor-pointer"
             >
               {justAdded ? (
                 <>

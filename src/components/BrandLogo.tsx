@@ -41,12 +41,22 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ className = '', compact = 
   return (
     <a
       href="#top"
-      className={`inline-flex items-center gap-2.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9D174D] focus-visible:ring-offset-2 rounded-full pr-1 ${className}`}
-      aria-label="Adejorke Beauty Lounge home"
+      className={`inline-flex items-center gap-1.5 sm:gap-2.5 min-w-0 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9D174D] focus-visible:ring-offset-2 rounded-full pr-1 ${className}`}
+      aria-label="Adejorke Hair Beauty Lounge home"
     >
-      <BrandLogoMark className={compact ? 'w-9 h-9 shrink-0' : 'w-10 h-10 shrink-0'} />
-      <span className="font-display font-semibold text-lg sm:text-xl tracking-tight text-[#2B1B24] whitespace-nowrap shrink-0">
-        Adejorke <span className="text-[#9D174D]">Beauty Lounge</span>
+      <BrandLogoMark
+        className={
+          compact
+            ? 'w-7 h-7 sm:w-9 sm:h-9 shrink-0'
+            : 'w-10 h-10 shrink-0'
+        }
+      />
+      <span
+        className={`font-display font-semibold tracking-tight text-[#2B1B24] whitespace-nowrap shrink-0 ${
+          compact ? 'text-[13.5px] min-[400px]:text-[15px] sm:text-xl' : 'text-lg sm:text-xl'
+        }`}
+      >
+        Adejorke Hair <span className="text-[#9D174D]">Beauty Lounge</span>
       </span>
     </a>
   );
